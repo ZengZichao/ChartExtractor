@@ -13,6 +13,12 @@ src-tauri/target/
 # Tauri generated schemas (regenerated at build time)
 src-tauri/gen/schemas/
 
+# Apple 签名/公证/上架凭据（绝不入库）
+*.provisionprofile
+*.p12
+*.mobileprovision
+AuthKey_*.p8
+
 # OS files
 .DS_Store
 Thumbs.db

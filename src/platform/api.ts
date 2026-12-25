@@ -51,11 +51,13 @@ export interface RecentFile {
   path: string;
   name: string;
   lastOpened: string;
+  /** App Sandbox 下跨启动重开文件的 security-scoped bookmark（base64） */
+  bookmark?: string | null;
 }
 export interface AppApi {
   openFileDialog(filters?: DialogFilter[]): Promise<string | null>;
   saveFileDialog(defaultName: string, filters?: DialogFilter[]): Promise<string | null>;
-  readFile(filePath: string): Promise<FileReadResult>;
+  readFile(filePath: string, bookmark?: string | null): Promise<FileReadResult>;
   writeFile(filePath: string, data: string): Promise<SimpleResult>;
   writeWithBackup(filePath: string, data: string): Promise<SimpleResult>;
   readTextFile(filePath: string): Promise<FileReadResult>;
@@ -94,8 +96,8 @@ const tauriAppApi: AppApi = {
       filters: filters ?? null,
     });
   },
-  readFile(filePath) {
-    return invoke<FileReadResult>("read_file", { path: filePath });
+  readFile(filePath, bookmark) {
+    return invoke<FileReadResult>("read_file", { path: filePath, bookmark: bookmark ?? null });
   },
   writeFile(filePath, data) {
     return invoke<SimpleResult>("write_file", { path: filePath, data });

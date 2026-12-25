@@ -100,5 +100,10 @@ Rust（下列命令均从仓库根目录执行，会自动定位 `src-tauri/Carg
 ## 许可证说明
 
 本项目以 **GPL-3.0** 发布，许可证正文见 [`LICENSE`](LICENSE)，本项目的版权与免责声明声明见 [`COPYRIGHT`](COPYRIGHT)。
-提交贡献即表示你同意以相同许可证授权你的贡献。
+同时，为支持通过 Mac App Store 分发，版权人依据 GPL v3 第 7 条提供了 App Store 分发附加许可，见 [`LICENSE-APPSTORE-EXCEPTION`](LICENSE-APPSTORE-EXCEPTION)。
+提交贡献即表示你同意：
+
+1. 以相同许可证（GPL-3.0）授权你的贡献；
+2. 授予版权人一项额外许可，允许将你的贡献随本项目一起通过 Apple App Store 分发（适用 `LICENSE-APPSTORE-EXCEPTION` 的条款）。
+
 如果你引入了第三方代码，请确保其许可证与 GPL-3.0 兼容，并在对应位置注明出处。

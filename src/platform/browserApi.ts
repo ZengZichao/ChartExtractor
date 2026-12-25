@@ -309,7 +309,7 @@ export const browserAppApi: AppApi = {
     return defaultName;
   },
 
-  async readFile(filePath) {
+  async readFile(filePath, _bookmark) {
     const file = fileStore.get(filePath);
     if (!file)
       return {

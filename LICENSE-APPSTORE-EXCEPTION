@@ -1,0 +1,29 @@
+ChartExtractor — Apple App Store Distribution Exception
+Copyright (C) 2026 Zichao Zeng
+
+Additional permission under GNU GPL version 3 section 7
+
+The copyright holder of ChartExtractor grants an additional permission to
+distribute ChartExtractor and modified versions of it through the Apple App
+Store, subject to Apple's standard End User License Agreement and App Store
+terms and conditions, notwithstanding the terms of the GNU General Public
+License version 3 (or later) that would otherwise conflict with those terms.
+
+This permission applies only to distribution through the Apple App Store.
+All other distribution of ChartExtractor remains under the terms of the GNU
+General Public License version 3 (or later); see the LICENSE file. The
+complete corresponding source code is available at:
+
+  https://github.com/ZengZichao/ChartExtractor
+
+----------------------------------------------------------------------------
+
+中文说明（非正式，如有歧义以英文为准）：
+
+作为 ChartExtractor 的版权持有人，Zichao Zeng 依据 GNU GPL v3 第 7 条授予
+以下附加许可：允许通过 Apple App Store 分发本软件及其修改版本，并适用 Apple
+的标准最终用户许可协议（EULA）与 App Store 条款；对于这些条款中与 GPL v3
+（或更高版本）冲突的部分，本附加许可予以豁免。
+
+该许可仅适用于通过 Apple App Store 进行的分发。通过其他渠道分发本软件时，
+仍适用 GNU GPL v3.0（或更高版本），详见 LICENSE。完整对应源代码见上方仓库地址。

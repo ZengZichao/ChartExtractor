@@ -21,6 +21,10 @@ encoding_rs = "0.8"
 base64 = "0.22"
 tokio = { version = "1", features = ["sync", "rt"] }
 
+[target.'cfg(target_os = "macos")'.dependencies]
+# 沙盒下持久化最近文件访问权限（security-scoped bookmark）
+objc2-foundation = "0.3"
+
 [profile.release]
 codegen-units = 1
 lto = true

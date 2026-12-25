@@ -206,5 +206,5 @@
 ## 14. 隐私与安全说明
 
 - 图像解析、标定、提取、导出全部在本机完成，**无遥测、无上传、无第三方请求**。
-- 工程文件、自动保存、最近文件列表仅写入本机用户数据目录（`~/Library/Application Support/com.chartextractor/`）。
+- 工程文件、自动保存、最近文件列表仅写入本机用户数据目录（`~/Library/Application Support/io.github.zengzichao.chartextractor/`；Mac App Store 沙盒版位于 `~/Library/Containers/io.github.zengzichao.chartextractor/Data/` 容器内）。
 - 构建与发布脚本（`scripts/notarize.sh`）所需的一切凭据均通过环境变量传入，仓库中不含任何密钥。

@@ -7,6 +7,21 @@
 
 ## [Unreleased]
 
+### 新增
+
+- **Mac App Store 上架支持**：新增 App Sandbox entitlements（`src-tauri/Entitlements.plist`）、
+  App Store 构建配置（`src-tauri/tauri.appstore.conf.json`）、出口合规声明
+  （`src-tauri/Info.plist`）、构建脚本（`scripts/appstore-build.sh --sandbox-test | --pkg`）
+  与手动触发的 `appstore.yml` 工作流；补齐隐私政策页、支持页、双语 App Store 文案模板与
+  上架指南（`docs/APPSTORE.md`、`docs/appstore/`、`public/privacy.html`、`public/support.html`）。
+- **App Sandbox 文件访问适配**：沙盒下写入改为容器临时文件写回，工程备份改存应用容器
+  `backups/`；最近文件通过 security-scoped bookmark 跨启动恢复授权；新增
+  `network.client` 等 entitlements，解决 Tauri 沙盒版白屏。
+- **GPL App Store 分发例外**：新增 `LICENSE-APPSTORE-EXCEPTION`（GPLv3 §7），
+  `CONTRIBUTING.md` 同步补充贡献者的 App Store 分发授权。
+- **Bundle ID 更新为 `io.github.zengzichao.chartextractor`**，启动时自动从旧配置目录
+  `com.chartextractor` 迁移最近文件与自动保存数据。
+
 ### 变更
 
 - **依赖升级**：Tauri 全家桶对齐至 2.12.x（`tauri` 2.12.1 / `tauri-build` 2.7.1 /

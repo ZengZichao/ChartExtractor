@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>支持 · ChartExtractor</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --link: #0969da;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1117;
+          --fg: #e6edf3;
+          --muted: #9198a1;
+          --border: #30363d;
+          --link: #4493f8;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px 20px 64px;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.7 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.3;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 36px 0 12px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 22px 0 6px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 24px;
+      }
+      a {
+        color: var(--link);
+      }
+      .lang-switch {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 20px 0;
+      }
+      .card ul {
+        margin: 8px 0 0;
+        padding-left: 22px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 48px 0;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 24px 16px 48px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="lang-switch"><a href="#zh">简体中文</a> · <a href="#en">English</a></div>
+
+      <section id="zh">
+        <h1>ChartExtractor 支持</h1>
+        <p class="meta">离线图表数据提取工具 · macOS 10.15 及以上</p>
+
+        <div class="card">
+          <strong>快速上手</strong>
+          <ul>
+            <li>导入图片或 PDF：使用「文件 → 导入」、拖拽文件到窗口，或按 Cmd+V 粘贴截图。</li>
+            <li>想先体验？打开「文件 → 打开示例工程」，内置示例图表与已标定数据。</li>
+            <li>
+              在图上点击 4 个已知坐标点完成标定，然后手动取点或使用「颜色分割」自动追踪曲线 /
+              检测散点。
+            </li>
+            <li>在数据表格中校正数值，导出为 xlsx / CSV / JSON。</li>
+          </ul>
+        </div>
+
+        <h2>常见问题</h2>
+        <h3>应用需要联网吗？</h3>
+        <p>不需要。所有处理都在本机完成，应用不发起任何网络请求。</p>
+        <h3>数据会保存在哪里？</h3>
+        <p>
+          工程文件由你选择保存位置；自动保存与最近文件列表位于应用数据目录
+          <code>~/Library/Application Support/io.github.zengzichao.chartextractor/</code>
+          （Mac App Store 版本位于沙盒容器内）。
+        </p>
+        <h3>支持哪些系统与架构？</h3>
+        <p>macOS 10.15 及以上，同时支持 Apple Silicon 与 Intel（Universal 构建）。</p>
+        <h3>发现 Bug 或有功能建议？</h3>
+        <p>
+          请前往
+          <a href="https://github.com/ZengZichao/ChartExtractor/issues">GitHub Issues</a>
+          提交问题；也可以查阅
+          <a href="https://github.com/ZengZichao/ChartExtractor/tree/main/docs">使用手册</a>。
+        </p>
+
+        <h2>联系与政策</h2>
+        <p>
+          联系开发者：<a href="mailto:zengzichao@sjtu.edu.cn">zengzichao@sjtu.edu.cn</a><br />
+          隐私政策：<a href="./privacy.html">隐私政策</a><br />
+          项目主页：<a href="https://github.com/ZengZichao/ChartExtractor">GitHub</a>
+        </p>
+      </section>
+
+      <hr />
+
+      <section id="en" lang="en">
+        <h1>ChartExtractor Support</h1>
+        <p class="meta">Offline chart data extraction tool · macOS 10.15 or later</p>
+
+        <div class="card">
+          <strong>Quick start</strong>
+          <ul>
+            <li>
+              Import an image or PDF via File → Import, drag and drop onto the window, or press
+              Cmd+V to paste a screenshot.
+            </li>
+            <li>
+              Want to try it first? Open File → Open Sample Project for a built-in sample chart with
+              calibration and data.
+            </li>
+            <li>
+              Click four known coordinate points to calibrate, then add points manually or use
+              colour segmentation to trace curves / detect scatter points.
+            </li>
+            <li>Review values in the data table and export as xlsx / CSV / JSON.</li>
+          </ul>
+        </div>
+
+        <h2>FAQ</h2>
+        <h3>Does the app need the internet?</h3>
+        <p>No. Everything runs locally and the app makes no network requests.</p>
+        <h3>Where is data stored?</h3>
+        <p>
+          You choose where project files are saved. Autosave and the recent-files list live in
+          <code>~/Library/Application Support/io.github.zengzichao.chartextractor/</code>
+          (inside the sandbox container for the Mac App Store version).
+        </p>
+        <h3>Which systems and architectures are supported?</h3>
+        <p>macOS 10.15 or later, with both Apple Silicon and Intel supported (universal build).</p>
+        <h3>Found a bug or have a feature request?</h3>
+        <p>
+          Please open an issue at
+          <a href="https://github.com/ZengZichao/ChartExtractor/issues">GitHub Issues</a>, or read
+          the <a href="https://github.com/ZengZichao/ChartExtractor/tree/main/docs">user manual</a>.
+        </p>
+
+        <h2>Contact &amp; Policies</h2>
+        <p>
+          Contact: <a href="mailto:zengzichao@sjtu.edu.cn">zengzichao@sjtu.edu.cn</a><br />
+          Privacy policy: <a href="./privacy.html">Privacy Policy</a><br />
+          Project home: <a href="https://github.com/ZengZichao/ChartExtractor">GitHub</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

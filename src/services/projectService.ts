@@ -34,7 +34,7 @@ import { APP_VERSION } from "../version";
 const FORMAT_VERSION = "1.0";
 export class ProjectService {
   /**
-   * 保存工程文件（写盘前自动备份旧文件为 .prj.bak）
+   * 保存工程文件（写盘前自动备份旧文件；非沙盒为同目录 .prj.bak，沙盒为应用容器 backups/）
    */
   static async saveProject(
     filePath: string,
@@ -44,7 +44,7 @@ export class ProjectService {
   ): Promise<boolean> {
     try {
       const zipBase64 = await this.buildProjectZip(data, imageBlob, originalFileName);
-      // 经主进程写盘并在覆盖前备份旧文件（.prj.bak）
+      // 经主进程写盘并在覆盖前备份旧文件
       const result = await appApi.writeWithBackup(filePath, zipBase64);
       return result.success;
     } catch (err) {
@@ -138,7 +138,10 @@ export class ProjectService {
   /**
    * 加载工程文件（含版本迁移与备份）
    */
-  static async loadProject(filePath: string): Promise<
+  static async loadProject(
+    filePath: string,
+    bookmark?: string | null,
+  ): Promise<
     | {
         data: ProjectData;
         imageBlob: Blob;
@@ -148,7 +151,7 @@ export class ProjectService {
     | null
   > {
     try {
-      const result = await appApi.readFile(filePath);
+      const result = await appApi.readFile(filePath, bookmark);
       if (!result.success || !result.data)
         return { ok: false, reason: result.error || "READ_FAIL", errorCode: "READ_FAIL" };
       return await this.parseProjectZip(result.data);
