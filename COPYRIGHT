@@ -14,6 +14,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+In addition, as the copyright holder, Zichao Zeng grants an additional
+permission under GNU GPL v3 section 7 to distribute this program through
+the Apple App Store under Apple's standard App Store terms; see
+LICENSE-APPSTORE-EXCEPTION for details.
+
 ----------------------------------------------------------------------------
 
 本文件单独承载本项目的版权与免责声明声明，`LICENSE` 则只保留未经改动的
@@ -21,4 +26,5 @@ GPL-3.0 全文。这样 GitHub 的许可证识别才能正确判定仓库为 GPL
 （此前把本段放在 `LICENSE` 正文之前，会导致 `licenseInfo.spdx_id` 退化为
 `NOASSERTION`，仓库页也不显示许可证徽章）。
 
-许可证正文见 [LICENSE](LICENSE)。
+许可证正文见 [LICENSE](LICENSE)；Apple App Store 分发附加许可见
+[LICENSE-APPSTORE-EXCEPTION](LICENSE-APPSTORE-EXCEPTION)。

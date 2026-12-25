@@ -48,6 +48,13 @@ scripts/create-dmg.sh   # non-interactive DMG via the built-in hdiutil (no third
 scripts/notarize.sh     # Developer ID signing + notarization + stapling (requires your own certs/env vars)
 ```
 
+For Mac App Store submission (sandbox test build, universal signed `.pkg`, review materials), see [`docs/APPSTORE.md`](./docs/APPSTORE.md):
+
+```bash
+scripts/appstore-build.sh --sandbox-test   # verify sandbox behaviour locally
+scripts/appstore-build.sh --pkg            # build the signed App Store .pkg
+```
+
 ## Quick Start
 
 1. **Import**: Drag in / open a chart image or PDF, or paste a screenshot with `Ctrl/Cmd+V`.
@@ -74,6 +81,7 @@ For details (batch processing, project management, keyboard shortcuts, troublesh
 
 - Image parsing, data extraction, and export all happen locally with **zero network requests**; outbound call patterns such as `fetch` / `XHR` / `WebSocket` in `src/` are rejected outright by a CI hard rule (`npm run lint:offline`).
 - Projects and autosave files are written only to the app data directory on your machine.
+- Privacy policy: <https://zengzichao.github.io/ChartExtractor/privacy.html> · Support: <https://zengzichao.github.io/ChartExtractor/support.html>
 
 ## Development
 
@@ -95,6 +103,8 @@ cargo test           # Rust command-layer unit tests (run inside src-tauri/)
 Copyright © 2026 Zichao Zeng
 
 Released under the GNU General Public License v3.0 (GPL-3.0). You are free to use, modify, and distribute this software, but any distribution or derivative work must also be licensed under GPL-3.0. See [`LICENSE`](./LICENSE) for the license text and [`COPYRIGHT`](./COPYRIGHT) for the project copyright notice.
+
+For distribution through the Mac App Store, the copyright holder grants an additional permission under GPLv3 section 7; see [`LICENSE-APPSTORE-EXCEPTION`](./LICENSE-APPSTORE-EXCEPTION). Builds distributed via GitHub remain GPL-3.0.
 
 ## Acknowledgements
 

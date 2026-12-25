@@ -353,7 +353,7 @@ function App() {
   const { toasts, toast: showToast, dismiss: dismissToast } = useToasts();
   const [showExportModal, setShowExportModal] = useState(false);
   const [recentFiles, setRecentFiles] = useState<
-    Array<{ path: string; name: string; lastOpened: string }>
+    Array<{ path: string; name: string; lastOpened: string; bookmark?: string | null }>
   >([]);
   const [, setUndoRedoVersion] = useState(0); // 用于触发重渲染
   const [pdfState, setPdfState] = useState<{
@@ -536,7 +536,7 @@ function App() {
       name: string,
       pdf?: { bytes: Uint8Array; numPages: number },
     ) => void;
-    handleImportFile: (path?: string | null) => void;
+    handleImportFile: (path?: string | null, bookmark?: string | null) => void;
     doAutosave: () => void;
     handleSaveProject: () => void;
     handleUndo: () => void;
@@ -1224,7 +1224,7 @@ function App() {
       showToast(userError(e, t("toast.pdfPageFail", { n: page })), "warning");
     }
   };
-  const handleImportFile = async (filePath?: string | null) => {
+  const handleImportFile = async (filePath?: string | null, bookmark?: string | null) => {
     try {
       if (!filePath) {
         filePath = await appApi.openFileDialog([
@@ -1237,9 +1237,9 @@ function App() {
         ]);
       }
       if (!filePath) return;
-      // 检查是否为工程文件
+      // 检查是否为工程文件（最近文件在沙盒下需附带 bookmark 恢复授权）
       if (filePath.toLowerCase().endsWith(".prj")) {
-        await loadProject(filePath);
+        await loadProject(filePath, bookmark);
         return;
       }
       const ext = filePath.split(".").pop()?.toLowerCase();
@@ -1256,7 +1256,7 @@ function App() {
         );
         return;
       }
-      const readResult = await appApi.readFile(filePath);
+      const readResult = await appApi.readFile(filePath, bookmark);
       if (!readResult.success || !readResult.data) {
         showToast(t("toast.fileReadFail"), "error");
         return;
@@ -2418,8 +2418,8 @@ function App() {
     };
     img.src = url;
   };
-  const loadProject = async (filePath: string) => {
-    const result = await ProjectService.loadProject(filePath);
+  const loadProject = async (filePath: string, bookmark?: string | null) => {
+    const result = await ProjectService.loadProject(filePath, bookmark);
     if (!result || !("data" in result)) {
       let msg = t("toast.projectLoadFail");
       if (result && "errorCode" in result) {
@@ -2736,7 +2736,11 @@ function App() {
                 <DropdownMenuItem disabled>{t("menu.file.noRecent")}</DropdownMenuItem>
               ) : (
                 recentFiles.map((f, i) => (
-                  <DropdownMenuItem key={i} title={f.path} onClick={() => handleImportFile(f.path)}>
+                  <DropdownMenuItem
+                    key={i}
+                    title={f.path}
+                    onClick={() => handleImportFile(f.path, f.bookmark)}
+                  >
                     {f.name}
                   </DropdownMenuItem>
                 ))
@@ -3112,11 +3116,11 @@ function App() {
                   role="button"
                   tabIndex={0}
                   title={f.path}
-                  onClick={() => handleImportFile(f.path)}
+                  onClick={() => handleImportFile(f.path, f.bookmark)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      handleImportFile(f.path);
+                      handleImportFile(f.path, f.bookmark);
                     }
                   }}
                 >

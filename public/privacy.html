@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>隐私政策 · ChartExtractor</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #1f2328;
+        --muted: #59636e;
+        --border: #d1d9e0;
+        --link: #0969da;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1117;
+          --fg: #e6edf3;
+          --muted: #9198a1;
+          --border: #30363d;
+          --link: #4493f8;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px 20px 64px;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.7 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.3;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 40px 0 12px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+      h3 {
+        font-size: 17px;
+        margin: 24px 0 8px;
+      }
+      p,
+      li {
+        color: var(--fg);
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 24px;
+      }
+      a {
+        color: var(--link);
+      }
+      .lang-switch {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 48px 0;
+      }
+      .summary {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 20px 0;
+      }
+      .summary p {
+        margin: 0;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 24px 16px 48px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="lang-switch"><a href="#zh">简体中文</a> · <a href="#en">English</a></div>
+
+      <section id="zh">
+        <h1>ChartExtractor 隐私政策</h1>
+        <p class="meta">
+          生效日期：2026 年 12 月 25 日 · 适用产品：ChartExtractor（图表数据提取器）macOS 应用
+        </p>
+
+        <div class="summary">
+          <p>
+            <strong>概要：</strong>ChartExtractor
+            是一款完全离线运行的桌面工具。我们不收集、不上传、不共享任何个人数据；应用不包含遥测、分析、广告或第三方追踪组件，也不发起任何网络请求。
+          </p>
+        </div>
+
+        <h2>1. 我们收集的信息</h2>
+        <p><strong>我们不收集任何信息。</strong>具体而言：</p>
+        <ul>
+          <li>不收集账号信息、设备标识符、位置信息或使用行为数据；</li>
+          <li>不包含崩溃上报、使用统计、广告、埋点或任何第三方 SDK；</li>
+          <li>不进行跨应用或跨网站跟踪，也不使用广告标识符。</li>
+        </ul>
+
+        <h2>2. 你选择的文件</h2>
+        <p>
+          你通过打开/保存对话框、拖拽或剪贴板主动选择的图片、PDF、工程文件与导出目标，仅在你的 Mac
+          本机由应用处理，不会离开你的设备。
+        </p>
+        <ul>
+          <li>
+            最近文件列表仅在本机保存文件路径、文件名、打开时间，以及（Mac App Store
+            沙盒版本）用于再次访问该文件的系统安全书签；
+          </li>
+          <li>工程文件、自动保存数据与本应用设置仅保存在本机应用数据目录或沙盒容器内；</li>
+          <li>
+            你可以随时在应用内清除最近文件，或通过卸载应用并删除应用数据目录来清除全部本地数据。
+          </li>
+        </ul>
+
+        <h2>3. 网络传输</h2>
+        <p>
+          应用不包含任何联网功能，不会向任何服务器发送数据。Mac App Store 沙盒版本包含系统允许 Web
+          内容渲染所需的网络权限声明（<code>com.apple.security.network.client</code>），但应用代码不发起网络请求，CI
+          中也有静态检查强制保证这一点。
+        </p>
+
+        <h2>4. 第三方服务</h2>
+        <p>
+          应用不集成任何第三方分析、广告、支付或崩溃上报服务。本隐私政策页面由 GitHub Pages
+          托管；访问该页面时 GitHub 可能会按其隐私政策记录常规访问日志，这与应用本身无关。
+        </p>
+
+        <h2>5. 儿童隐私</h2>
+        <p>应用不面向儿童设计，也不会有意收集儿童的个人信息（事实上不收集任何人的个人信息）。</p>
+
+        <h2>6. 政策变更</h2>
+        <p>如本隐私政策发生变更，我们会在本页面更新生效日期与内容。</p>
+
+        <h2>7. 联系方式</h2>
+        <p>
+          如对本隐私政策有任何疑问，可通过以下方式联系开发者：
+          <a href="mailto:zengzichao@sjtu.edu.cn">zengzichao@sjtu.edu.cn</a>
+          或前往
+          <a href="https://github.com/ZengZichao/ChartExtractor/issues">GitHub Issues</a>。
+        </p>
+      </section>
+
+      <hr />
+
+      <section id="en" lang="en">
+        <h1>ChartExtractor Privacy Policy</h1>
+        <p class="meta">Effective date: December 25, 2026 · Applies to: ChartExtractor macOS app</p>
+
+        <div class="summary">
+          <p>
+            <strong>Summary:</strong> ChartExtractor is a fully offline desktop tool. We do not
+            collect, upload, or share any personal data. The app contains no telemetry, analytics,
+            advertising, or third-party tracking components, and makes no network requests.
+          </p>
+        </div>
+
+        <h2>1. Information We Collect</h2>
+        <p><strong>We collect no information.</strong> Specifically:</p>
+        <ul>
+          <li>No account information, device identifiers, location, or usage data;</li>
+          <li>No crash reporting, analytics, ads, event tracking, or third-party SDKs;</li>
+          <li>No cross-app or cross-site tracking and no advertising identifiers.</li>
+        </ul>
+
+        <h2>2. Files You Choose</h2>
+        <p>
+          Images, PDFs, project files, and export destinations that you explicitly select through
+          open/save dialogs, drag and drop, or the clipboard are processed locally on your Mac and
+          never leave your device.
+        </p>
+        <ul>
+          <li>
+            The recent-files list stores only the file path, file name, open time, and (in the Mac
+            App Store sandboxed build) a system security-scoped bookmark used to access that file
+            again, all on your Mac;
+          </li>
+          <li>
+            Project files, autosave data, and app settings are stored only in the local app data
+            directory or sandbox container;
+          </li>
+          <li>
+            You can clear the recent-files list in the app, or remove all local data by uninstalling
+            the app and deleting its data directory.
+          </li>
+        </ul>
+
+        <h2>3. Network Transmission</h2>
+        <p>
+          The app has no network functionality and sends no data to any server. The Mac App Store
+          sandboxed build includes a network-client entitlement
+          (<code>com.apple.security.network.client</code>) needed by the system web renderer, but
+          the app code does not make network requests, and a static CI check enforces this.
+        </p>
+
+        <h2>4. Third-Party Services</h2>
+        <p>
+          The app integrates no third-party analytics, advertising, payment, or crash-reporting
+          services. This privacy policy page is hosted on GitHub Pages; when you visit it, GitHub
+          may log standard access information under its own privacy policy. That is unrelated to the
+          app itself.
+        </p>
+
+        <h2>5. Children's Privacy</h2>
+        <p>
+          The app is not directed to children and does not knowingly collect personal information
+          from children (in fact, it collects no personal information from anyone).
+        </p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>If this policy changes, we will update the effective date and content on this page.</p>
+
+        <h2>7. Contact</h2>
+        <p>
+          Questions about this policy? Contact the developer at
+          <a href="mailto:zengzichao@sjtu.edu.cn">zengzichao@sjtu.edu.cn</a>
+          or open an issue at
+          <a href="https://github.com/ZengZichao/ChartExtractor/issues">GitHub Issues</a>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Sandbox（Mac App Store 强制要求） -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- 打开/保存面板与拖拽选择的文件读写权限 -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- 最近文件跨启动访问（security-scoped bookmarks） -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+	<!-- Tauri / WKWebView 在沙盒内加载界面所需；应用自身不发起任何网络请求 -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- 推荐使用 scripts/appstore-build.sh，自动把 __TEAM_ID__ 替换为真实 Team ID -->
+	<key>com.apple.application-identifier</key>
+	<string>__TEAM_ID__.io.github.zengzichao.chartextractor</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>__TEAM_ID__</string>
+</dict>
+</plist>

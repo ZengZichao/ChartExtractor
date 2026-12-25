@@ -206,5 +206,5 @@ No. Everything is 100% offline; a CI static scan enforces that no network calls 
 ## 14. Privacy & Security Notes
 
 - Parsing, calibration, extraction, and export all run on your machine — **no telemetry, no uploads, no third-party requests**.
-- Project files, autosave, and the recent-files list live only in the local app data directory (`~/Library/Application Support/com.chartextractor/`).
+- Project files, autosave, and the recent-files list live only in the local app data directory (`~/Library/Application Support/io.github.zengzichao.chartextractor/`; the Mac App Store sandboxed build stores them inside its container at `~/Library/Containers/io.github.zengzichao.chartextractor/Data/`).
 - All credentials for build/release scripts (`scripts/notarize.sh`) are passed via environment variables; the repository contains no secrets.

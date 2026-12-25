@@ -48,6 +48,13 @@ scripts/create-dmg.sh   # 用系统 hdiutil 免交互生成 DMG（无需第三�
 scripts/notarize.sh     # Developer ID 签名 + 公证 + 盖章（需自行配置证书与环境变量）
 ```
 
+Mac App Store 上架（App Sandbox 测试包、Universal 签名 `.pkg` 与审核物料）见 [`docs/APPSTORE.md`](./docs/APPSTORE.md)：
+
+```bash
+scripts/appstore-build.sh --sandbox-test   # 本地验证沙盒行为
+scripts/appstore-build.sh --pkg            # 生成 App Store 签名 .pkg
+```
+
 ## 快速上手
 
 1. **导入**：拖入 / 打开图表图片或 PDF，或 `Ctrl/Cmd+V` 粘贴截图。
@@ -74,6 +81,7 @@ scripts/notarize.sh     # Developer ID 签名 + 公证 + 盖章（需自行配�
 
 - 全部图像解析、数据提取与导出均在本地完成，**无任何网络请求**；`src/` 中的 `fetch` / `XHR` / `WebSocket` 等出站调用模式被 CI 硬规则直接拒绝（`npm run lint:offline`）。
 - 工程与自动保存文件仅写入本机应用数据目录。
+- 隐私政策：<https://zengzichao.github.io/ChartExtractor/privacy.html> · 支持：<https://zengzichao.github.io/ChartExtractor/support.html>
 
 ## 开发
 
@@ -95,6 +103,8 @@ cargo test           # Rust 命令层单测（在 src-tauri/ 下执行）
 Copyright © 2026 Zichao Zeng
 
 本项目以 GNU General Public License v3.0（GPL-3.0）发布。你可以自由使用、修改和分发本软件，但任何分发或衍生作品同样必须以 GPL-3.0 开源。许可证正文见 [`LICENSE`](./LICENSE)，本项目的版权与免责声明声明见 [`COPYRIGHT`](./COPYRIGHT)。
+
+为通过 Mac App Store 分发，版权人依据 GPLv3 第 7 条授予了 App Store 分发附加许可，详见 [`LICENSE-APPSTORE-EXCEPTION`](./LICENSE-APPSTORE-EXCEPTION)。GitHub 分发的版本仍为 GPL-3.0。
 
 ## 致谢
 
